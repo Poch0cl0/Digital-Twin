@@ -1,0 +1,9 @@
+resources:
+  - id: vent_1
+    family: equipment
+    type: ventilator
+    capacity: 1
+  - id: monitor_1
+    family: equipment
+    type: monitor
+    capacity: 1

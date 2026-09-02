@@ -1,0 +1,30 @@
+{
+  "name": "Emergency Department - Level 1 Trauma",
+  "width": 800,
+  "height": 600,
+  "zones": [
+    {"id": "entrance", "name": "Entrance", "x": 50, "y": 500, "width": 100, "height": 80, "color": "#94a3b8"},
+    {"id": "triage", "name": "Triage", "x": 200, "y": 480, "width": 120, "height": 100, "color": "#fbbf24"},
+    {"id": "resus", "name": "Resuscitation", "x": 380, "y": 450, "width": 140, "height": 130, "color": "#ef4444"},
+    {"id": "zone_a", "name": "Treatment Zone A", "x": 100, "y": 200, "width": 280, "height": 200, "color": "#3b82f6"},
+    {"id": "zone_b", "name": "Treatment Zone B", "x": 420, "y": 200, "width": 280, "height": 200, "color": "#6366f1"},
+    {"id": "imaging", "name": "Imaging", "x": 580, "y": 450, "width": 100, "height": 80, "color": "#8b5cf6"},
+    {"id": "icu_access", "name": "ICU Access", "x": 700, "y": 100, "width": 80, "height": 120, "color": "#dc2626"}
+  ],
+  "boxes": [
+    {"id": "box_1", "zone": "zone_a", "x": 120, "y": 220, "label": "Box 1"},
+    {"id": "box_2", "zone": "zone_a", "x": 200, "y": 220, "label": "Box 2"},
+    {"id": "box_3", "zone": "zone_a", "x": 280, "y": 220, "label": "Box 3"},
+    {"id": "box_4", "zone": "zone_a", "x": 120, "y": 320, "label": "Box 4"},
+    {"id": "box_5", "zone": "zone_b", "x": 440, "y": 220, "label": "Box 5"},
+    {"id": "box_6", "zone": "zone_b", "x": 520, "y": 220, "label": "Box 6"},
+    {"id": "box_7", "zone": "zone_b", "x": 600, "y": 220, "label": "Box 7"},
+    {"id": "box_8", "zone": "zone_b", "x": 680, "y": 220, "label": "Box 8"}
+  ],
+  "icu_beds": [
+    {"id": "icu_1", "x": 720, "y": 120},
+    {"id": "icu_2", "x": 720, "y": 160},
+    {"id": "icu_3", "x": 720, "y": 200},
+    {"id": "icu_4", "x": 720, "y": 240}
+  ]
+}

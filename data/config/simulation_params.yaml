@@ -1,0 +1,30 @@
+staff:
+  doctors: 4
+  nurses: 8
+  admins: 2
+
+infrastructure:
+  ed_boxes: 8
+  icu_beds: 4
+  or_rooms: 2
+  triage_stations: 2
+
+equipment:
+  ventilators: 6
+  monitors: 12
+  imaging: 2
+
+simulation:
+  coupling_interval: 1.0
+  triage_duration: 3.0
+  resus_duration: 15.0
+  treatment_duration: 30.0
+  imaging_duration: 20.0
+  surgery_duration: 60.0
+  icu_duration: 120.0
+  staff_shift_tick: 30.0
+  integrator: rk4
+  capacity_normalizer: 20.0
+  sd_arrival_rate: 0.5
+  sd_treatment_rate: 0.3
+  sd_discharge_rate: 0.2

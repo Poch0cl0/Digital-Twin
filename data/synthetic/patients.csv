@@ -1,0 +1,11 @@
+id,arrival_time,severity,start_level,injury_type
+P0001,2.5,0.72,red,trauma
+P0002,5.1,0.45,yellow,crush
+P0003,8.3,0.28,green,burn
+P0004,12.0,0.81,red,penetrating
+P0005,15.7,0.55,yellow,trauma
+P0006,18.2,0.33,green,crush
+P0007,22.4,0.68,yellow,burn
+P0008,25.9,0.91,red,trauma
+P0009,28.1,0.41,yellow,penetrating
+P0010,29.5,0.22,green,crush

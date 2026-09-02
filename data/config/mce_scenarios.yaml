@@ -1,0 +1,30 @@
+scenarios:
+  default_mce:
+    name: "Default MCE"
+    description: "60 victims arriving over 30 minutes"
+    total_victims: 60
+    arrival_window_minutes: 30
+    severity_distribution:
+      low: 0.3
+      medium: 0.4
+      high: 0.3
+
+  surge_mce:
+    name: "Surge MCE"
+    description: "100 victims in 20 minutes - high severity"
+    total_victims: 100
+    arrival_window_minutes: 20
+    severity_distribution:
+      low: 0.15
+      medium: 0.35
+      high: 0.5
+
+  moderate_mce:
+    name: "Moderate MCE"
+    description: "40 victims over 45 minutes"
+    total_victims: 40
+    arrival_window_minutes: 45
+    severity_distribution:
+      low: 0.4
+      medium: 0.4
+      high: 0.2
