@@ -10,6 +10,7 @@ services:
       - DATA_CONFIG_PATH=/data/config
     volumes:
       - ./data:/data
+      - ./backend:/app
 
   frontend:
     build:
