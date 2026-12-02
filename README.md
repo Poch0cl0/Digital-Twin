@@ -47,7 +47,9 @@ Compose arranca PostgreSQL, el backend, el panel y Streamlit. El volumen `postgr
 
 El idioma y el tema se guardan en el navegador. En **Asistente**, escribe o di «Modo oscuro», «Modo claro», «Cambia a inglés» o «Switch to Spanish». El reconocimiento de voz requiere un navegador compatible, permiso de micrófono y HTTPS o localhost.
 
-El asistente interpreta órdenes y preguntas sobre el laboratorio mediante reglas bilingües. Los [términos de Gemini API](https://ai.google.dev/gemini-api/terms) restringen su uso en aplicaciones accesibles a menores de 18 años.
+Las órdenes de tema e idioma se ejecutan en el backend. Para activar respuestas de OpenAI a preguntas del laboratorio, agrega `OPENAI_API_KEY` al archivo local `.env` y reinicia FastAPI. El modelo predeterminado es `gpt-4.1-mini` y se configura con `OPENAI_MODEL`. Si la clave está vacía, el asistente usa las respuestas locales.
+
+Con OpenAI activado, el backend envía el texto de la pregunta a la [API Responses de OpenAI](https://developers.openai.com/api/docs/quickstart). Usa datos sintéticos en las preguntas. La clave se guarda en el servidor.
 
 **Bitácora** muestra el historial de ese navegador. PostgreSQL guarda fechas, páginas visitadas, cambios de idioma o tema, operaciones de la API y el canal del asistente. El audio, el contenido de los chats y los datos de pacientes quedan fuera de la bitácora.
 
@@ -56,6 +58,8 @@ El asistente interpreta órdenes y preguntas sobre el laboratorio mediante regla
 El Blueprint [`render.yaml`](render.yaml) prepara dos servicios gratuitos (aplicación web y Streamlit) y PostgreSQL. En [Render](https://dashboard.render.com/select-repo?type=blueprint), selecciona este repositorio y la rama `practica-laboratorio`. El panel de Render muestra las dos URL cuando finaliza el despliegue. La [base gratuita de Render](https://render.com/docs/free) vence a los 30 días.
 
 Los [datasets sintéticos de ejemplo](data/synthetic/) y la [configuración experimental](data/config/) están incluidos en el repositorio. El motor genera sus propias llegadas sintéticas para cada escenario Monte Carlo.
+
+El archivo [default_mce_seed_42.csv](data/synthetic/default_mce_seed_42.csv) contiene las 60 llegadas generadas por el motor al preparar el escenario `default_mce` con semilla 42. Registra el identificador sintético, el minuto de llegada, la gravedad, el nivel START y el tipo de lesión. El motor usa `DataFeeder` y la configuración del escenario para generar estos registros en memoria. El CSV permite consultar y reproducir la población de esa ejecución.
 
 ## Pruebas y arquitectura
 

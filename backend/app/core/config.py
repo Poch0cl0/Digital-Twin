@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from pydantic import Field, field_validator
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy.engine import make_url
 
@@ -21,6 +21,8 @@ class Settings(BaseSettings):
 
     database_url: str = "postgresql+asyncpg://mcedt:mcedt@127.0.0.1:5432/mcedt"
     simulation_seed: int = 42
+    openai_api_key: SecretStr | None = None
+    openai_model: str = "gpt-4.1-mini"
     coupling_interval: float = 1.0
     data_config_path: str = str(DATA_DIR / "config")
 

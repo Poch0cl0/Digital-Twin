@@ -10,7 +10,7 @@ from sqlalchemy import select
 from app.core.database import AsyncSessionLocal
 from app.models.audit import AuditEvent
 from app.services.audit import record
-from app.services.chat import answer
+from app.services.chat import assistant_reply
 
 router = APIRouter(prefix="/lab", tags=["laboratory"])
 PAGES = {"/", "/patients", "/resources", "/scenarios", "/audit"}
@@ -46,7 +46,7 @@ async def preference(data: Preference, x_session_id: UUID = Header()):
 
 @router.post("/chat")
 async def chat(data: ChatMessage, x_session_id: UUID = Header()):
-    result = answer(data.message, data.language)
+    result = await assistant_reply(data.message, data.language)
     action = result["action"]
     await record(x_session_id, action["type"] if action else "chat", data.source,
                  action["value"] if action else None)

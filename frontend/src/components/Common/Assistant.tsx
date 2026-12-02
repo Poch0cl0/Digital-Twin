@@ -5,7 +5,7 @@ import { setPreference, useLocale, type Language } from '@/store/preferences'
 interface Recognition {
   lang: string
   onresult: (event: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void
-  onerror: () => void
+  onerror: (event: { error: string }) => void
   onend: () => void
   start: () => void
 }
@@ -15,6 +15,15 @@ const browser = window as Window & {
   webkitSpeechRecognition?: new () => Recognition
 }
 const Voice = browser.SpeechRecognition ?? browser.webkitSpeechRecognition
+const voiceErrors: Record<string, string> = {
+  'not-allowed': 'El navegador bloqueó el acceso al micrófono.',
+  'audio-capture': 'No se pudo capturar audio. Revisa el micrófono seleccionado en Windows.',
+  'no-speech': 'No se detectó voz. Habla después de pulsar el botón.',
+  'network': 'El navegador no pudo usar el servicio de transcripción.',
+  'service-not-allowed': 'El servicio de transcripción no está disponible en este navegador.',
+  'language-not-supported': 'El navegador no puede transcribir el idioma seleccionado.',
+}
+const voiceError = 'No se pudo iniciar el reconocimiento de voz.'
 
 export function Assistant({ open }: { open: boolean }) {
   const { t, language } = useLocale()
@@ -50,14 +59,18 @@ export function Assistant({ open }: { open: boolean }) {
     const speech = new Voice()
     speech.lang = language === 'es' ? 'es-CO' : 'en-US'
     speech.onresult = (event) => void send(event.results[0][0].transcript.slice(0, 500), 'voice')
-    speech.onerror = () => setError('Revisa el acceso al micrófono.')
+    speech.onerror = ({ error }) => {
+      setListening(false)
+      if (error !== 'aborted') setError(voiceErrors[error] ?? voiceError)
+    }
     speech.onend = () => setListening(false)
     setError('')
     try {
-      speech.start()
       setListening(true)
+      speech.start()
     } catch {
-      setError('Revisa el acceso al micrófono.')
+      setListening(false)
+      setError(voiceError)
     }
   }
 

@@ -1,6 +1,13 @@
 """Bilingual, deterministic commands and experimental-model help."""
 import re
 import unicodedata
+import logging
+
+import httpx
+
+from app.core.config import settings
+
+logger = logging.getLogger(__name__)
 
 
 def normalize(message):
@@ -47,3 +54,43 @@ def answer(message, language):
             "Try “Dark mode”, “Light mode”, or “Switch to Spanish”. You can also ask about the simulation or dataset.",
         )
     return {"reply": replies[language == "en"], "language": language, "action": None}
+
+
+async def assistant_reply(message, language):
+    local = answer(message, language)
+    key = settings.openai_api_key
+    if local["action"] or not key or not key.get_secret_value().strip():
+        return local
+
+    reply_language = "Spanish" if language == "es" else "English"
+    instructions = (
+        f"Reply in {reply_language}, briefly and in plain language. "
+        "You are an educational assistant for Digital-Twin, a hospital emergency simulation "
+        "using synthetic data. Explain the dashboard, 2D floor plan, three simulation modes, "
+        "patients, resources, Monte Carlo scenarios, database and audit log. "
+        "Keep answers age-appropriate. Do not give clinical advice, request personal or patient "
+        "information, or claim to have seen live data or performed actions. "
+        "For unrelated questions, redirect to the lab."
+    )
+    try:
+        async with httpx.AsyncClient(timeout=15) as client:
+            response = await client.post(
+                "https://api.openai.com/v1/responses",
+                headers={"Authorization": f"Bearer {key.get_secret_value().strip()}"},
+                json={"model": settings.openai_model, "instructions": instructions,
+                      "input": message, "store": False, "max_output_tokens": 600},
+            )
+            response.raise_for_status()
+        result = response.json()
+        parts = [
+            part["text"] for item in result.get("output", []) if item.get("type") == "message"
+            for part in item.get("content", []) if part.get("type") == "output_text"
+        ]
+        if reply := "\n".join(parts).strip():
+            return {**local, "reply": reply}
+    except (httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        logger.warning("OpenAI assistant unavailable (%s)", type(exc).__name__)
+
+    notice = ("OpenAI no está disponible en este momento. " if language == "es"
+              else "OpenAI is currently unavailable. ")
+    return {**local, "reply": notice + local["reply"]}
