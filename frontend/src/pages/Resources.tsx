@@ -1,18 +1,19 @@
 import { useLocale } from '@/store/preferences'
 import { useEffect, useState } from 'react'
+import { api } from '@/services/apiClient'
 
 interface Resource {
   id: string
   family: string
   resource_type: string
   capacity: number
-  in_use: number
-  utilization: number
 }
 
 export function ResourcesPage() {
-  const { t, dataLabel } = useLocale()
+  const { t, dataLabel, resourceName } = useLocale()
   const [resources, setResources] = useState<Resource[]>([])
+  const [icuRate, setIcuRate] = useState(0)
+  const [assigned, setAssigned] = useState(new Set<string>())
   const [recommendations, setRecommendations] = useState<
     Array<{ id: string; patient_id: string; resource_type: string; score: number; status: string }>
   >([])
@@ -28,30 +29,34 @@ export function ResourcesPage() {
       .catch(console.error)
   }, [])
 
+  useEffect(() => {
+    let active = true
+    const refresh = () => Promise.all([api.getPatients(), api.getStatus()]).then(([patients, status]) => {
+      if (!active) return
+      setAssigned(new Set(patients.flatMap((p) => p.assigned_box && p.stage === 'treatment' ? [p.assigned_box] : [])))
+      setIcuRate(status.kpis.icu_occupancy_rate)
+    }).catch(console.error)
+    void refresh()
+    const interval = setInterval(refresh, 3000)
+    return () => { active = false; clearInterval(interval) }
+  }, [])
+
   return (
     <div className="space-y-6">
       <h2 className="text-lg font-semibold text-white">{t("Recursos hospitalarios")}</h2>
-      <p className="text-sm text-slate-400">{t('Revisa la ocupación de los recursos durante la simulación. La barra indica la proporción de capacidad en uso y las recomendaciones muestran posibles asignaciones.')}</p>
+      <p className="text-sm text-slate-400">{t('Consulta los puestos de atención y las camas de cuidados intensivos (UCI). Los puestos muestran la asignación actual y la ocupación de UCI se muestra para toda la unidad.')}</p>
       {resources.length === 0 && <p className="text-sm text-slate-400">{t('Inicia una simulación en Resumen para cargar los recursos.')}</p>}
+      {resources.some((r) => r.resource_type === 'icu_bed') && <p className="text-sm font-medium">{t('Ocupación total de UCI')}: {Math.round(icuRate * 100)}%</p>}
 
       <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
         {resources.map((r) => (
           <div key={r.id} className="bg-slate-800/50 rounded-xl p-4 border border-slate-700/50">
             <p className="text-xs text-slate-400 uppercase">{dataLabel(r.family)}</p>
-            <p className="font-medium text-white mt-1">{r.id}</p>
-            <p className="text-sm text-slate-400">{dataLabel(r.resource_type)}</p>
-            <div className="mt-3">
-              <div className="flex justify-between text-xs text-slate-400 mb-1">
-                <span>{t("Utilización")}</span>
-                <span>{(r.utilization * 100).toFixed(0)}%</span>
-              </div>
-              <div className="h-2 bg-slate-700 rounded-full overflow-hidden">
-                <div
-                  className="h-full bg-blue-500 rounded-full transition-all"
-                  style={{ width: `${Math.min(100, r.utilization * 100)}%` }}
-                />
-              </div>
-            </div>
+            <p className="font-medium text-white mt-1">{resourceName(r.id, r.resource_type)}</p>
+            <p className="text-sm text-slate-400">{t('Capacidad')}: {r.capacity}</p>
+            {r.resource_type === 'ed_box' && <p className="mt-2 text-sm">
+              {t(assigned.has(r.id) ? 'Paciente asignado' : 'Sin paciente asignado')}
+            </p>}
           </div>
         ))}
       </div>

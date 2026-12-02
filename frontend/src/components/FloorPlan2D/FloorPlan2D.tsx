@@ -15,7 +15,7 @@ function occupancyColor(rate: number): string {
 }
 
 export function FloorPlan2D({ layout, boxOccupancy, saturation }: FloorPlan2DProps) {
-  const { t, dataLabel } = useLocale()
+  const { t, dataLabel, resourceName } = useLocale()
   if (!layout) {
     return (
       <div className="h-96 flex items-center justify-center text-slate-500 bg-slate-800/30 rounded-xl">
@@ -69,6 +69,7 @@ export function FloorPlan2D({ layout, boxOccupancy, saturation }: FloorPlan2DPro
           const occ = boxOccupancy[box.id] ?? 0
           return (
             <g key={box.id}>
+              <title>{resourceName(box.id, 'ed_box')}</title>
               <rect
                 x={box.x}
                 y={box.y}
@@ -81,13 +82,15 @@ export function FloorPlan2D({ layout, boxOccupancy, saturation }: FloorPlan2DPro
                 rx={3}
               />
               <text x={box.x + 30} y={box.y + 28} textAnchor="middle" fill="white" fontSize={10}>
-                {dataLabel(box.label)}
+                {box.id.replace(/^box_/, '')}
               </text>
             </g>
           )
         })}
         {layout.icu_beds.map((bed) => (
-          <circle key={bed.id} cx={bed.x} cy={bed.y} r={12} fill="#dc2626" fillOpacity={0.6} stroke="#fca5a5" />
+          <circle key={bed.id} cx={bed.x} cy={bed.y} r={12} fill="#dc2626" fillOpacity={0.6} stroke="#fca5a5">
+            <title>{resourceName(bed.id, 'icu_bed')}</title>
+          </circle>
         ))}
       </svg>
     </div>

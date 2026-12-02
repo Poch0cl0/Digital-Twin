@@ -84,6 +84,23 @@ const english: Record<string, string> = {
   "Captura de indicadores": "KPI snapshot",
   "Decisión de asignación": "Allocation decision",
   "Escenario de alta demanda": "High-demand scenario",
+  "Vista 2D": "2D view",
+  "Vista 3D": "3D view",
+  "Plano hospitalario": "Hospital floor plan",
+  "Plano 3D de urgencias": "3D emergency department floor plan",
+  "Girar a la izquierda": "Rotate left",
+  "Girar a la derecha": "Rotate right",
+  "Alejar": "Zoom out",
+  "Acercar": "Zoom in",
+  "Restablecer vista": "Reset view",
+  "Puesto de atención": "Treatment bay",
+  "Cama de UCI": "ICU bed",
+  "Puestos sin paciente asignado": "Bays without an assigned patient",
+  "Puestos con pacientes asignados": "Bays with assigned patients",
+  "Ocupación total de UCI": "Overall ICU occupancy",
+  "Capacidad": "Capacity",
+  "Paciente asignado": "Patient assigned",
+  "Sin paciente asignado": "No patient assigned",
   "Correcto (200)": "Success (200)",
   "Mi actividad": "My activity",
   "Escribe o usa el micrófono para preguntar cómo funciona un módulo o cambiar el tema y el idioma.": "Type or use the microphone to ask how a module works or change the theme and language.",
@@ -95,7 +112,7 @@ const english: Record<string, string> = {
   "Inicia la simulación para ver cómo cambian las colas, la ocupación y el plano. La sombra digital muestra el estado actual, el modo sincronizado estima su evolución y el modo exploratorio permite probar escenarios.": "Start the simulation to see queues, occupancy, and the floor plan change. Digital Shadow shows the current state, Synchronised DT estimates how it could evolve, and Exploratory DT lets you test scenarios.",
   "Sigue a los pacientes simulados desde la llegada hasta el alta. START y ESI indican la prioridad de triaje. La gravedad y la supervivencia son estimaciones del modelo.": "Follow simulated patients from arrival to discharge. START and ESI indicate triage priority. Severity and survival are model estimates.",
   "Inicia una simulación en Resumen para ver pacientes aquí.": "Start a simulation in Overview to see patients here.",
-  "Revisa la ocupación de los recursos durante la simulación. La barra indica la proporción de capacidad en uso y las recomendaciones muestran posibles asignaciones.": "Review resource occupancy during the simulation. The bar shows how much capacity is in use, and recommendations suggest possible allocations.",
+  "Consulta los puestos de atención y las camas de cuidados intensivos (UCI). Los puestos muestran la asignación actual y la ocupación de UCI se muestra para toda la unidad.": "Review treatment bays and intensive care unit (ICU) beds. Bays show current assignments, and ICU occupancy is shown for the entire unit.",
   "Inicia una simulación en Resumen para cargar los recursos.": "Start a simulation in Overview to load resources.",
   "Elige un escenario y ejecuta varias réplicas para comparar resultados posibles. La media resume las réplicas y el intervalo del 95 % estima la incertidumbre de esa media.": "Choose a scenario and run several replications to compare possible outcomes. The mean summarises the runs, and the 95% interval estimates uncertainty around that mean."
 }
@@ -188,7 +205,12 @@ export function useLocale() {
   const { language, theme } = usePreferences()
   const t = (text: string) => language === 'en' ? english[text] ?? text : text
   const dataLabel = (text: string) => (language === 'es' ? spanishData : englishData)[text] ?? text.replaceAll('_', ' ')
-  return { language, theme, t, dataLabel }
+  const resourceName = (id: string, type?: string) => {
+    const match = /^(box|icu)_(\d+)$/.exec(id)
+    if (match) return `${t(match[1] === 'box' ? 'Puesto de atención' : 'Cama de UCI')} ${match[2]}`
+    return type ? `${dataLabel(type)} · ${id}` : dataLabel(id)
+  }
+  return { language, theme, t, dataLabel, resourceName }
 }
 
 export function useDocumentPreferences() {

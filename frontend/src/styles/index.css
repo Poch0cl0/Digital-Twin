@@ -51,3 +51,12 @@ body {
 #root {
   min-height: 100vh;
 }
+
+.floor-3d-label {
+  fill: white;
+  stroke: #172334;
+  stroke-width: 2px;
+  paint-order: stroke;
+  font-size: 13px;
+  font-weight: 700;
+}

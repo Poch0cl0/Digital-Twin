@@ -21,7 +21,7 @@ const START_COLORS: Record<string, string> = {
 }
 
 export function PatientsPage() {
-  const { t, dataLabel } = useLocale()
+  const { t, dataLabel, resourceName } = useLocale()
   const patients = useAppStore((s) => s.patients)
   const setPatients = useAppStore((s) => s.setPatients)
 
@@ -50,7 +50,7 @@ export function PatientsPage() {
               <th className="px-4 py-3 text-left text-slate-400">ESI</th>
               <th className="px-4 py-3 text-left text-slate-400">{t("Gravedad")}</th>
               <th className="px-4 py-3 text-left text-slate-400">{t("Supervivencia")}</th>
-              <th className="px-4 py-3 text-left text-slate-400">{t("Box")}</th>
+              <th className="px-4 py-3 text-left text-slate-400">{t('Puesto de atención')}</th>
             </tr>
           </thead>
           <tbody>
@@ -68,7 +68,7 @@ export function PatientsPage() {
                 <td className="px-4 py-2 text-slate-300">{p.esi}</td>
                 <td className="px-4 py-2 text-slate-300">{(p.severity * 100).toFixed(0)}%</td>
                 <td className="px-4 py-2 text-slate-300">{(p.survival_probability * 100).toFixed(0)}%</td>
-                <td className="px-4 py-2 text-slate-400">{p.assigned_box || '—'}</td>
+                <td className="px-4 py-2 text-slate-400">{p.assigned_box ? resourceName(p.assigned_box) : '—'}</td>
               </tr>
             ))}
           </tbody>

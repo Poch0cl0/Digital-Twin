@@ -1,8 +1,9 @@
 import { useLocale } from '@/store/preferences'
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Dashboard } from '@/components/Dashboard/Dashboard'
 import { KPIChart } from '@/components/Charts/KPIChart'
 import { FloorPlan2D } from '@/components/FloorPlan2D/FloorPlan2D'
+import { FloorPlan3D } from '@/components/FloorPlan2D/FloorPlan3D'
 import { ModeSelector } from '@/components/Controls/ModeSelector'
 import { useWebSocket, useSimulation, useKpis } from '@/hooks/useWebSocket'
 import { useAppStore } from '@/store/useAppStore'
@@ -10,6 +11,7 @@ import type { HospitalLayout } from '@/types'
 
 export function OverviewPage() {
   const { t } = useLocale()
+  const [view, setView] = useState<'2D' | '3D'>('3D')
   useWebSocket()
   const { status, scenarios, start, stop, changeMode } = useSimulation()
   const { kpis, history } = useKpis()
@@ -27,7 +29,7 @@ export function OverviewPage() {
   const boxOccupancy = useMemo(() => {
     const occ: Record<string, number> = {}
     patients.forEach((p) => {
-      if (p.assigned_box) {
+      if (p.assigned_box && p.stage === 'treatment') {
         occ[p.assigned_box] = 1
       }
     })
@@ -66,11 +68,22 @@ export function OverviewPage() {
           <h3 className="text-sm font-medium text-slate-300 mb-4">{t("Evolución temporal")}</h3>
           <KPIChart data={history} />
         </div>
-        <FloorPlan2D
-          layout={layout}
-          boxOccupancy={boxOccupancy}
-          saturation={kpis?.saturation_index ?? 0}
-        />
+        <section aria-label={t('Plano hospitalario')} className="min-w-0 space-y-2">
+          <div className="flex flex-wrap justify-between items-center gap-2">
+            <h3 className="font-medium">{t('Plano hospitalario')}</h3>
+            <div className="flex gap-2">
+              {(['2D', '3D'] as const).map((mode) => (
+                <button key={mode} type="button" aria-pressed={view === mode} onClick={() => setView(mode)}
+                  className="rounded-md border border-slate-600 px-3 py-1.5 text-sm aria-pressed:bg-blue-600 aria-pressed:text-white">
+                  {t(`Vista ${mode}`)}
+                </button>
+              ))}
+            </div>
+          </div>
+          {view === '3D' && layout
+            ? <FloorPlan3D layout={layout} boxOccupancy={boxOccupancy} icuRate={kpis?.icu_occupancy_rate ?? 0} />
+            : <FloorPlan2D layout={layout} boxOccupancy={boxOccupancy} saturation={kpis?.saturation_index ?? 0} />}
+        </section>
       </div>
     </div>
   )
