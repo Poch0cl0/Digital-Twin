@@ -1,3 +1,4 @@
+import { useLocale } from '@/store/preferences'
 import {
   LineChart,
   Line,
@@ -19,10 +20,11 @@ interface KPIChartProps {
 }
 
 export function KPIChart({ data }: KPIChartProps) {
+  const { t } = useLocale()
   if (data.length === 0) {
     return (
       <div className="h-64 flex items-center justify-center text-slate-500">
-        Esperando datos de simulación...
+        {t("Esperando datos de simulación...")}
       </div>
     )
   }
@@ -36,16 +38,16 @@ export function KPIChart({ data }: KPIChartProps) {
   return (
     <ResponsiveContainer width="100%" height={280}>
       <LineChart data={chartData}>
-        <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
-        <XAxis dataKey="time" stroke="#94a3b8" fontSize={12} label={{ value: 'min', position: 'insideBottom', offset: -5 }} />
-        <YAxis stroke="#94a3b8" fontSize={12} />
+        <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
+        <XAxis dataKey="time" stroke="var(--chart-label)" fontSize={12} label={{ value: 'min', position: 'insideBottom', offset: -5 }} />
+        <YAxis stroke="var(--chart-label)" fontSize={12} />
         <Tooltip
-          contentStyle={{ background: '#1e293b', border: '1px solid #475569', borderRadius: 8 }}
+          contentStyle={{ background: 'var(--bg-secondary)', border: '1px solid var(--chart-grid)', borderRadius: 8 }}
         />
         <Legend />
-        <Line type="monotone" dataKey="waiting_time" stroke="#3b82f6" name="Espera (min)" dot={false} />
-        <Line type="monotone" dataKey="saturation" stroke="#f59e0b" name="Saturación (%)" dot={false} />
-        <Line type="monotone" dataKey="icu" stroke="#ef4444" name="UCI (%)" dot={false} />
+        <Line type="monotone" dataKey="waiting_time" stroke="#3b82f6" name={t("Espera (min)")} dot={false} />
+        <Line type="monotone" dataKey="saturation" stroke="#f59e0b" name={t("Saturación (%)")} dot={false} />
+        <Line type="monotone" dataKey="icu" stroke="#ef4444" name={t("UCI (%)")} dot={false} />
       </LineChart>
     </ResponsiveContainer>
   )

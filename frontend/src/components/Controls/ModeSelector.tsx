@@ -1,3 +1,4 @@
+import { useLocale } from '@/store/preferences'
 const MODE_LABELS: Record<number, string> = {
   0: 'Digital Shadow',
   1: 'Synchronised DT',
@@ -19,6 +20,7 @@ export function ModeSelector({
   onStart,
   onStop,
 }: ModeSelectorProps) {
+  const { t, dataLabel } = useLocale()
   return (
     <div className="flex flex-wrap items-center gap-3">
       <div className="flex rounded-lg overflow-hidden border border-slate-600">
@@ -32,7 +34,7 @@ export function ModeSelector({
                 : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
             }`}
           >
-            {MODE_LABELS[mode]}
+            {dataLabel(MODE_LABELS[mode])}
           </button>
         ))}
       </div>
@@ -41,14 +43,14 @@ export function ModeSelector({
           onClick={onStop}
           className="px-4 py-2 bg-red-600 hover:bg-red-500 text-white rounded-lg text-sm font-medium"
         >
-          Detener
+          {t("Detener")}
         </button>
       ) : (
         <button
           onClick={onStart}
           className="px-4 py-2 bg-green-600 hover:bg-green-500 text-white rounded-lg text-sm font-medium"
         >
-          Iniciar simulación
+          {t("Iniciar simulación")}
         </button>
       )}
     </div>

@@ -3,12 +3,13 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.api.audited_route import AuditedRoute
 from app.core.database import get_db
 from app.repositories.simulation import AllocationRepository
 from app.schemas.simulation import AllocationApproveRequest, AllocationResponse
 from app.services.simulation_orchestrator import orchestrator
 
-router = APIRouter(prefix="/allocations", tags=["allocations"])
+router = APIRouter(prefix="/allocations", tags=["allocations"], route_class=AuditedRoute)
 
 
 @router.get("/recommendations", response_model=list[AllocationResponse])

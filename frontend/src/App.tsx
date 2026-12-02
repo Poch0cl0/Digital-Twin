@@ -4,6 +4,7 @@ import { OverviewPage } from '@/pages/Overview'
 import { PatientsPage } from '@/pages/Patients'
 import { ScenariosPage } from '@/pages/Scenarios'
 import { ResourcesPage } from '@/pages/Resources'
+import { AuditPage } from '@/pages/Audit'
 
 export default function App() {
   return (
@@ -14,6 +15,7 @@ export default function App() {
           <Route path="/patients" element={<PatientsPage />} />
           <Route path="/scenarios" element={<ScenariosPage />} />
           <Route path="/resources" element={<ResourcesPage />} />
+          <Route path="/audit" element={<AuditPage />} />
         </Routes>
       </Layout>
     </BrowserRouter>

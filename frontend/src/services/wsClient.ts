@@ -2,7 +2,7 @@ import type { SimulationStatus } from '@/types'
 
 type MessageHandler = (data: SimulationStatus | Record<string, unknown>) => void
 
-const WS_URL = import.meta.env.VITE_WS_URL || `ws://${window.location.hostname}:8000/ws/state`
+const WS_URL = import.meta.env.VITE_WS_URL || `${location.protocol === 'https:' ? 'wss:' : 'ws:'}//${location.host}/ws/state`
 
 export class WSClient {
   private ws: WebSocket | null = null
@@ -11,9 +11,11 @@ export class WSClient {
   private shouldReconnect = true
 
   connect() {
-    if (this.ws?.readyState === WebSocket.OPEN) return
+    this.shouldReconnect = true
+    if (this.ws && this.ws.readyState <= WebSocket.OPEN) return
 
-    this.ws = new WebSocket(WS_URL)
+    const socket = new WebSocket(WS_URL)
+    this.ws = socket
 
     this.ws.onopen = () => {
       console.log('[WS] Connected')
@@ -24,8 +26,6 @@ export class WSClient {
         const msg = JSON.parse(event.data)
         if (msg.type === 'state_update' || msg.type === 'connected') {
           this.handlers.forEach((h) => h(msg.payload))
-        } else if (msg.type === 'monte_carlo_complete') {
-          this.handlers.forEach((h) => h(msg.payload))
         }
       } catch (e) {
         console.error('[WS] Parse error', e)
@@ -33,13 +33,13 @@ export class WSClient {
     }
 
     this.ws.onclose = () => {
-      if (this.shouldReconnect) {
+      if (this.ws === socket && this.shouldReconnect) {
         this.reconnectTimer = setTimeout(() => this.connect(), 3000)
       }
     }
 
     this.ws.onerror = () => {
-      this.ws?.close()
+      socket.close()
     }
   }
 
@@ -60,6 +60,7 @@ export class WSClient {
     this.shouldReconnect = false
     if (this.reconnectTimer) clearTimeout(this.reconnectTimer)
     this.ws?.close()
+    this.ws = null
   }
 }
 

@@ -3,13 +3,14 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.api.audited_route import AuditedRoute
 from app.core.database import get_db
 from app.repositories.simulation import SimulationRepository
 from app.schemas.simulation import KPIResponse
 from app.services.kpi_service import KPIService
 from app.services.simulation_orchestrator import orchestrator
 
-router = APIRouter(prefix="/kpis", tags=["kpis"])
+router = APIRouter(prefix="/kpis", tags=["kpis"], route_class=AuditedRoute)
 
 
 @router.get("/current", response_model=KPIResponse)

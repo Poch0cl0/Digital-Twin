@@ -1,22 +1,31 @@
 """MCEDT FastAPI application."""
 
 from contextlib import asynccontextmanager
+import os
+from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
-from app.api.routes import allocations, kpis, patients, resources, scenarios, simulation
+from app.api.routes import allocations, kpis, lab, patients, resources, scenarios, simulation
 from app.api.websocket import websocket_endpoint
 from app.core.config import settings
-from app.core.database import init_db
+from app.core.database import engine, init_db
 from app.core.logging import setup_logging
+from app.services.simulation_orchestrator import orchestrator
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     setup_logging(settings.debug)
     await init_db()
-    yield
+    try:
+        yield
+    finally:
+        await orchestrator.stop()
+        await engine.dispose()
 
 
 app = FastAPI(
@@ -41,6 +50,7 @@ app.include_router(resources.router, prefix=API_PREFIX)
 app.include_router(kpis.router, prefix=API_PREFIX)
 app.include_router(scenarios.router, prefix=API_PREFIX)
 app.include_router(allocations.router, prefix=API_PREFIX)
+app.include_router(lab.router, prefix=API_PREFIX)
 
 app.add_api_websocket_route("/ws/state", websocket_endpoint)
 
@@ -48,3 +58,16 @@ app.add_api_websocket_route("/ws/state", websocket_endpoint)
 @app.get("/health")
 async def health():
     return {"status": "ok", "app": settings.app_name}
+
+
+frontend_dist = os.getenv("FRONTEND_DIST")
+if frontend_dist:
+    dist = Path(frontend_dist)
+    app.mount("/assets", StaticFiles(directory=dist / "assets"), name="assets")
+    app.mount("/data", StaticFiles(directory=dist / "data"), name="data")
+
+    async def frontend():
+        return FileResponse(dist / "index.html")
+
+    for path in sorted(lab.PAGES):
+        app.add_api_route(path, frontend, include_in_schema=False)

@@ -1,8 +1,11 @@
 """API integration tests."""
 
+from uuid import uuid4
+
 import pytest
 from httpx import ASGITransport, AsyncClient
 
+from app.api import audited_route
 from app.main import app
 
 
@@ -38,3 +41,18 @@ async def test_simulation_start(client):
     data = response.json()
     assert data["scenario_id"] == "default_mce"
     await client.post("/api/v1/simulation/stop")
+
+
+@pytest.mark.asyncio
+async def test_simulation_operation_records_route_for_browser_session(client, monkeypatch):
+    recorded = []
+    session = uuid4()
+
+    async def record(*event):
+        recorded.append(event)
+
+    monkeypatch.setattr(audited_route, "record", record)
+    reply = await client.post("/api/v1/simulation/stop", headers={"X-Session-Id": str(session)})
+
+    assert reply.status_code == 200
+    assert recorded == [(session, "/simulation/stop", "api", "200")]

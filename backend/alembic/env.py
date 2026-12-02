@@ -10,12 +10,14 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from app.core.config import settings
 from app.core.database import Base
+from app.models.audit import AuditEvent  # noqa: F401
 from app.models import AllocationModel, KPISnapshotModel, ScenarioModel, SimulationRunModel  # noqa: F401
 
 config = context.config
-config.set_main_option("sqlalchemy.url", settings.database_url)
+config.set_main_option("sqlalchemy.url", settings.database_url.replace("%", "%%"))
 
-if config.config_file_name is not None:
+connection = config.attributes.get("connection")
+if config.config_file_name is not None and connection is None:
     fileConfig(config.config_file_name)
 
 target_metadata = Base.metadata
@@ -56,5 +58,7 @@ def run_migrations_online() -> None:
 
 if context.is_offline_mode():
     run_migrations_offline()
+elif connection is not None:
+    do_run_migrations(connection)
 else:
     run_migrations_online()

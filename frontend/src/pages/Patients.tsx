@@ -1,3 +1,4 @@
+import { useLocale } from '@/store/preferences'
 import { useEffect } from 'react'
 import { api } from '@/services/apiClient'
 import { useAppStore } from '@/store/useAppStore'
@@ -20,6 +21,7 @@ const START_COLORS: Record<string, string> = {
 }
 
 export function PatientsPage() {
+  const { t, dataLabel } = useLocale()
   const patients = useAppStore((s) => s.patients)
   const setPatients = useAppStore((s) => s.setPatients)
 
@@ -34,19 +36,19 @@ export function PatientsPage() {
   return (
     <div>
       <h2 className="text-lg font-semibold text-white mb-4">
-        Pacientes ({patients.length})
+        {t("Pacientes")} ({patients.length})
       </h2>
       <div className="overflow-x-auto rounded-xl border border-slate-700/50">
         <table className="w-full text-sm">
           <thead className="bg-slate-800/80">
             <tr>
               <th className="px-4 py-3 text-left text-slate-400">ID</th>
-              <th className="px-4 py-3 text-left text-slate-400">Etapa</th>
+              <th className="px-4 py-3 text-left text-slate-400">{t("Etapa")}</th>
               <th className="px-4 py-3 text-left text-slate-400">START</th>
               <th className="px-4 py-3 text-left text-slate-400">ESI</th>
-              <th className="px-4 py-3 text-left text-slate-400">Gravedad</th>
-              <th className="px-4 py-3 text-left text-slate-400">Supervivencia</th>
-              <th className="px-4 py-3 text-left text-slate-400">Box</th>
+              <th className="px-4 py-3 text-left text-slate-400">{t("Gravedad")}</th>
+              <th className="px-4 py-3 text-left text-slate-400">{t("Supervivencia")}</th>
+              <th className="px-4 py-3 text-left text-slate-400">{t("Box")}</th>
             </tr>
           </thead>
           <tbody>
@@ -55,11 +57,11 @@ export function PatientsPage() {
                 <td className="px-4 py-2 font-mono text-slate-300">{p.id}</td>
                 <td className="px-4 py-2">
                   <span className={`px-2 py-0.5 rounded text-xs text-white ${STAGE_COLORS[p.stage] || 'bg-slate-600'}`}>
-                    {p.stage}
+                    {dataLabel(p.stage)}
                   </span>
                 </td>
                 <td className={`px-4 py-2 font-medium ${START_COLORS[p.start_level]}`}>
-                  {p.start_level}
+                  {dataLabel(p.start_level)}
                 </td>
                 <td className="px-4 py-2 text-slate-300">{p.esi}</td>
                 <td className="px-4 py-2 text-slate-300">{(p.severity * 100).toFixed(0)}%</td>

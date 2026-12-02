@@ -7,13 +7,44 @@
   --danger: #ef4444;
   --warning: #f59e0b;
   --success: #22c55e;
+  --app-text: #e2e8f0;
+  --chart-grid: #334155;
+  --chart-label: #94a3b8;
+  color-scheme: dark;
 }
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg-primary: #f1f5f9;
+  --bg-secondary: #fff;
+  --app-text: #1e293b;
+  --chart-grid: #cbd5e1;
+  --chart-label: #475569;
+  --color-slate-900: #fff;
+  --color-slate-800: #e2e8f0;
+  --color-slate-700: #b5c3d3;
+  --color-slate-600: #94a3b8;
+  --color-slate-500: #526174;
+  --color-slate-400: #475569;
+  --color-slate-300: #334155;
+}
+
+[data-theme="light"] :is(h1, h2, h3, p, input, td, a, button.bg-slate-800).text-white {
+  color: var(--app-text);
+}
+
+[data-theme="light"] .text-blue-400 { color: #1d4ed8; }
+[data-theme="light"] .text-red-400 { color: #b91c1c; }
+[data-theme="light"] .text-green-400 { color: #166534; }
+[data-theme="light"] .text-yellow-400 { color: #854d0e; }
+[data-theme="light"] .bg-red-950\/50 { background-color: #fee2e2; }
+[data-theme="light"] nav a:hover { color: var(--app-text); }
 
 body {
   margin: 0;
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
   background: var(--bg-primary);
-  color: #e2e8f0;
+  color: var(--app-text);
   min-height: 100vh;
 }
 

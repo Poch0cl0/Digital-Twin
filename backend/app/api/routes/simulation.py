@@ -2,6 +2,8 @@
 
 from fastapi import APIRouter
 
+from app.api.audited_route import AuditedRoute
+
 from app.schemas.simulation import (
     MonteCarloRequest,
     MonteCarloResponse,
@@ -12,7 +14,7 @@ from app.schemas.simulation import (
 )
 from app.services.simulation_orchestrator import orchestrator
 
-router = APIRouter(prefix="/simulation", tags=["simulation"])
+router = APIRouter(prefix="/simulation", tags=["simulation"], route_class=AuditedRoute)
 
 
 @router.post("/start", response_model=SimulationStatusResponse)

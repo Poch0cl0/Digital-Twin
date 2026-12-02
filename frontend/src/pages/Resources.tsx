@@ -1,3 +1,4 @@
+import { useLocale } from '@/store/preferences'
 import { useEffect, useState } from 'react'
 
 interface Resource {
@@ -10,6 +11,7 @@ interface Resource {
 }
 
 export function ResourcesPage() {
+  const { t, dataLabel } = useLocale()
   const [resources, setResources] = useState<Resource[]>([])
   const [recommendations, setRecommendations] = useState<
     Array<{ id: string; patient_id: string; resource_type: string; score: number; status: string }>
@@ -28,17 +30,17 @@ export function ResourcesPage() {
 
   return (
     <div className="space-y-6">
-      <h2 className="text-lg font-semibold text-white">Recursos hospitalarios</h2>
+      <h2 className="text-lg font-semibold text-white">{t("Recursos hospitalarios")}</h2>
 
       <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
         {resources.map((r) => (
           <div key={r.id} className="bg-slate-800/50 rounded-xl p-4 border border-slate-700/50">
-            <p className="text-xs text-slate-400 uppercase">{r.family}</p>
+            <p className="text-xs text-slate-400 uppercase">{dataLabel(r.family)}</p>
             <p className="font-medium text-white mt-1">{r.id}</p>
-            <p className="text-sm text-slate-400">{r.resource_type}</p>
+            <p className="text-sm text-slate-400">{dataLabel(r.resource_type)}</p>
             <div className="mt-3">
               <div className="flex justify-between text-xs text-slate-400 mb-1">
-                <span>Utilización</span>
+                <span>{t("Utilización")}</span>
                 <span>{(r.utilization * 100).toFixed(0)}%</span>
               </div>
               <div className="h-2 bg-slate-700 rounded-full overflow-hidden">
@@ -55,7 +57,7 @@ export function ResourcesPage() {
       {recommendations.length > 0 && (
         <div className="bg-slate-800/30 rounded-xl p-4 border border-slate-700/50">
           <h3 className="text-sm font-medium text-slate-300 mb-3">
-            Recomendaciones de asignación (human-in-the-loop)
+            {t("Recomendaciones de asignación (human-in-the-loop)")}
           </h3>
           <div className="space-y-2">
             {recommendations.map((rec) => (
@@ -64,11 +66,11 @@ export function ResourcesPage() {
                 className="flex items-center justify-between bg-slate-900/50 rounded-lg px-4 py-2"
               >
                 <span className="text-sm text-slate-300">
-                  {rec.patient_id} → {rec.resource_type}
+                  {rec.patient_id} → {dataLabel(rec.resource_type)}
                 </span>
-                <span className="text-xs text-slate-400">Score: {rec.score.toFixed(1)}</span>
+                <span className="text-xs text-slate-400">{t('Puntuación')}: {rec.score.toFixed(1)}</span>
                 <span className="text-xs px-2 py-0.5 rounded bg-yellow-500/20 text-yellow-400">
-                  {rec.status}
+                  {dataLabel(rec.status)}
                 </span>
               </div>
             ))}
