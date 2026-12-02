@@ -38,6 +38,8 @@ export function PatientsPage() {
       <h2 className="text-lg font-semibold text-white mb-4">
         {t("Pacientes")} ({patients.length})
       </h2>
+      <p className="mb-4 text-sm text-slate-400">{t('Sigue a los pacientes simulados desde la llegada hasta el alta. START y ESI indican la prioridad de triaje. La gravedad y la supervivencia son estimaciones del modelo.')}</p>
+      {patients.length === 0 && <p className="mb-4 text-sm text-slate-400">{t('Inicia una simulación en Resumen para ver pacientes aquí.')}</p>}
       <div className="overflow-x-auto rounded-xl border border-slate-700/50">
         <table className="w-full text-sm">
           <thead className="bg-slate-800/80">

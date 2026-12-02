@@ -31,6 +31,8 @@ export function ResourcesPage() {
   return (
     <div className="space-y-6">
       <h2 className="text-lg font-semibold text-white">{t("Recursos hospitalarios")}</h2>
+      <p className="text-sm text-slate-400">{t('Revisa la ocupación de los recursos durante la simulación. La barra indica la proporción de capacidad en uso y las recomendaciones muestran posibles asignaciones.')}</p>
+      {resources.length === 0 && <p className="text-sm text-slate-400">{t('Inicia una simulación en Resumen para cargar los recursos.')}</p>}
 
       <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
         {resources.map((r) => (

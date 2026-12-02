@@ -2,6 +2,7 @@ import type { KPIs, MonteCarloResult, Patient, Scenario, SimulationStatus } from
 import type { Language } from '@/store/preferences'
 
 const API_URL = import.meta.env.VITE_API_URL || ''
+const DEMO_AUDIT_SESSION = '59dd1e53-6b4c-4e68-8c8d-a6bffb744e15'
 
 function sessionId() {
   const stored = localStorage.getItem('mcedt-session')
@@ -28,7 +29,7 @@ interface ChatReply {
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
   const res = await fetch(`${API_URL}${path}`, {
     ...options,
-    headers: { 'Content-Type': 'application/json', 'X-Session-Id': sessionId() },
+    headers: { 'Content-Type': 'application/json', 'X-Session-Id': sessionId(), ...options?.headers },
   })
   if (!res.ok) {
     throw new Error(`API error: ${res.status}`)
@@ -37,7 +38,8 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
 }
 
 export const api = {
-  audit: () => request<AuditRow[]>('/api/v1/lab/audit'),
+  audit: (demo = false) => request<AuditRow[]>('/api/v1/lab/audit', demo
+    ? { headers: { 'X-Session-Id': DEMO_AUDIT_SESSION } } : undefined),
   preference: (action: 'visit' | 'theme' | 'language', value: string) =>
     request('/api/v1/lab/preferences', { method: 'POST', body: JSON.stringify({ action, value }) }),
   chat: (message: string, language: Language, source: 'text' | 'voice') =>

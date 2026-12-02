@@ -28,6 +28,7 @@ export function ScenariosPage() {
   return (
     <div className="space-y-6">
       <h2 className="text-lg font-semibold text-white">{t("Escenarios What-If")}</h2>
+      <p className="text-sm text-slate-400">{t('Elige un escenario y ejecuta varias réplicas para comparar resultados posibles. La media resume las réplicas y el intervalo del 95 % estima la incertidumbre de esa media.')}</p>
 
       <div className="grid md:grid-cols-3 gap-4">
         {scenarios.map((s) => (

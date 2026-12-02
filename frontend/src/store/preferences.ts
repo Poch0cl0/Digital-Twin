@@ -74,7 +74,30 @@ const english: Record<string, string> = {
   "Interfaz": "Interface",
   "Español": "Spanish",
   "Inglés": "English",
-  "No se pudo registrar el evento.": "The event could not be recorded."
+  "No se pudo registrar el evento.": "The event could not be recorded.",
+  "Inicio de simulación": "Simulation started",
+  "Fin de simulación": "Simulation stopped",
+  "Ejecución Monte Carlo": "Monte Carlo run",
+  "Avance de simulación": "Simulation advanced",
+  "Cambio de modo": "Mode changed",
+  "Observación del gemelo físico": "Physical twin observation",
+  "Captura de indicadores": "KPI snapshot",
+  "Decisión de asignación": "Allocation decision",
+  "Escenario de alta demanda": "High-demand scenario",
+  "Correcto (200)": "Success (200)",
+  "Mi actividad": "My activity",
+  "Escribe o usa el micrófono para preguntar cómo funciona un módulo o cambiar el tema y el idioma.": "Type or use the microphone to ask how a module works or change the theme and language.",
+  "Datos de demostración": "Demo data",
+  "Cargando eventos…": "Loading events…",
+  "Consulta qué pasó, cuándo ocurrió y desde dónde se registró cada acción. El valor muestra el ajuste aplicado o el resultado de la operación.": "See what happened, when it happened, and where each action was recorded. The value shows the setting applied or the result of the operation.",
+  "Eventos ficticios cargados en PostgreSQL para mostrar cómo se usa el sistema.": "Fictional events loaded into PostgreSQL to demonstrate how the system is used.",
+  "Aquí aparece la actividad de este navegador.": "This shows activity from this browser.",
+  "Inicia la simulación para ver cómo cambian las colas, la ocupación y el plano. La sombra digital muestra el estado actual, el modo sincronizado estima su evolución y el modo exploratorio permite probar escenarios.": "Start the simulation to see queues, occupancy, and the floor plan change. Digital Shadow shows the current state, Synchronised DT estimates how it could evolve, and Exploratory DT lets you test scenarios.",
+  "Sigue a los pacientes simulados desde la llegada hasta el alta. START y ESI indican la prioridad de triaje. La gravedad y la supervivencia son estimaciones del modelo.": "Follow simulated patients from arrival to discharge. START and ESI indicate triage priority. Severity and survival are model estimates.",
+  "Inicia una simulación en Resumen para ver pacientes aquí.": "Start a simulation in Overview to see patients here.",
+  "Revisa la ocupación de los recursos durante la simulación. La barra indica la proporción de capacidad en uso y las recomendaciones muestran posibles asignaciones.": "Review resource occupancy during the simulation. The bar shows how much capacity is in use, and recommendations suggest possible allocations.",
+  "Inicia una simulación en Resumen para cargar los recursos.": "Start a simulation in Overview to load resources.",
+  "Elige un escenario y ejecuta varias réplicas para comparar resultados posibles. La media resume las réplicas y el intervalo del 95 % estima la incertidumbre de esa media.": "Choose a scenario and run several replications to compare possible outcomes. The mean summarises the runs, and the 95% interval estimates uncertainty around that mean."
 }
 
 const spanishData: Record<string, string> = {

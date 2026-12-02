@@ -32,6 +32,10 @@ async def audit_simulation(session, scenario):
 
 st.title(title("Motor de simulación de Digital Twin", "Digital Twin simulation engine"))
 st.caption(title("Escenarios Monte Carlo con datos sintéticos.", "Monte Carlo scenarios with synthetic data."))
+st.write(title(
+    "El horizonte indica cuántos minutos simular en cada réplica. La tabla muestra la media de cada indicador y los límites del intervalo de confianza del 95 %.",
+    "The horizon sets how many minutes each replication simulates. The table shows the mean of each metric and the limits of its 95% confidence interval.",
+))
 with settings.scenarios_path.open(encoding="utf-8") as file:
     scenarios = yaml.safe_load(file)["scenarios"]
 

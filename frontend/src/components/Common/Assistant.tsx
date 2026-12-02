@@ -78,6 +78,7 @@ export function Assistant({ open }: { open: boolean }) {
   return (
     <section aria-label={t('Asistente')} className="mb-6 rounded-xl border border-slate-700/50 bg-slate-800/30 p-4">
       <h2 className="font-medium">{t('Asistente')}</h2>
+      <p className="mt-1 text-sm text-slate-400">{t('Escribe o usa el micrófono para preguntar cómo funciona un módulo o cambiar el tema y el idioma.')}</p>
       <p className="mt-1 text-sm text-slate-400">{t('Prueba «Modo oscuro» o «Cambia a inglés».')}</p>
       <div aria-live="polite" className="max-h-64 overflow-auto break-words">
         {history.map((turn, index) => <div key={index} className="mt-3 rounded-lg bg-slate-900/50 px-3 py-2">

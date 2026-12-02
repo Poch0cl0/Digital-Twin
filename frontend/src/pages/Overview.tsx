@@ -59,6 +59,7 @@ export function OverviewPage() {
       </div>
 
       <Dashboard kpis={kpis} />
+      <p className="text-sm text-slate-400">{t('Inicia la simulación para ver cómo cambian las colas, la ocupación y el plano. La sombra digital muestra el estado actual, el modo sincronizado estima su evolución y el modo exploratorio permite probar escenarios.')}</p>
 
       <div className="grid lg:grid-cols-2 gap-6">
         <div className="bg-slate-800/30 rounded-xl p-4 border border-slate-700/50">
