@@ -1,8 +1,12 @@
 """Async database setup."""
 
 from collections.abc import AsyncGenerator
+from pathlib import Path
 
-from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+from alembic import command
+from alembic.config import Config
+from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker, create_async_engine
 from sqlalchemy.orm import DeclarativeBase
 
 from app.core.config import settings
@@ -14,7 +18,7 @@ class Base(DeclarativeBase):
 
 engine = create_async_engine(
     settings.database_url,
-    echo=settings.debug,
+    pool_pre_ping=True,
 )
 AsyncSessionLocal = async_sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
 
@@ -24,6 +28,15 @@ async def get_db() -> AsyncGenerator[AsyncSession, None]:
         yield session
 
 
-async def init_db() -> None:
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
+async def init_db(database: AsyncEngine = engine) -> None:
+    directory = Path(__file__).resolve().parents[2]
+    migration = Config(str(directory / "alembic.ini"))
+    migration.set_main_option("script_location", str(directory / "alembic"))
+
+    def upgrade(connection):
+        migration.attributes["connection"] = connection
+        command.upgrade(migration, "head")
+
+    async with database.begin() as conn:
+        await conn.execute(text("SELECT pg_advisory_xact_lock(184106)"))
+        await conn.run_sync(upgrade)

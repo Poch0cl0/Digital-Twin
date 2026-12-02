@@ -1,16 +1,29 @@
 services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: mcedt
+      POSTGRES_USER: mcedt
+      POSTGRES_PASSWORD: mcedt
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mcedt -d mcedt"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
   backend:
     build:
-      context: ./backend
-      dockerfile: Dockerfile
+      context: .
+      target: python
     ports:
       - "8000:8000"
     environment:
-      - DATABASE_URL=sqlite+aiosqlite:///./mcedt.db
-      - DATA_CONFIG_PATH=/data/config
-    volumes:
-      - ./data:/data
-      - ./backend:/app
+      DATABASE_URL: postgresql+asyncpg://mcedt:mcedt@postgres:5432/mcedt
+    depends_on:
+      postgres:
+        condition: service_healthy
 
   frontend:
     build:
@@ -20,3 +33,19 @@ services:
       - "5173:80"
     depends_on:
       - backend
+
+  streamlit:
+    build:
+      context: .
+      target: python
+    command: ["python", "-m", "streamlit", "run", "streamlit_app.py", "--server.address", "0.0.0.0"]
+    ports:
+      - "8501:8501"
+    environment:
+      DATABASE_URL: postgresql+asyncpg://mcedt:mcedt@postgres:5432/mcedt
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres_data:

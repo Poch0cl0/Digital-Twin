@@ -1,0 +1,28 @@
+databases:
+  - name: digital-twin-postgres
+    plan: free
+
+services:
+  - type: web
+    name: digital-twin-web
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: MCEDT_DEBUG
+        value: "false"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: digital-twin-postgres
+          property: connectionString
+  - type: web
+    name: digital-twin-streamlit
+    runtime: docker
+    plan: free
+    dockerCommand: sh -c 'exec python -m streamlit run streamlit_app.py --server.address 0.0.0.0 --server.port "$PORT" --server.headless true'
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: digital-twin-postgres
+          property: connectionString

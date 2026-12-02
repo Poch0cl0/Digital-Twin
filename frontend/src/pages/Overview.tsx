@@ -1,3 +1,4 @@
+import { useLocale } from '@/store/preferences'
 import { useEffect, useMemo } from 'react'
 import { Dashboard } from '@/components/Dashboard/Dashboard'
 import { KPIChart } from '@/components/Charts/KPIChart'
@@ -8,6 +9,7 @@ import { useAppStore } from '@/store/useAppStore'
 import type { HospitalLayout } from '@/types'
 
 export function OverviewPage() {
+  const { t } = useLocale()
   useWebSocket()
   const { status, scenarios, start, stop, changeMode } = useSimulation()
   const { kpis, history } = useKpis()
@@ -41,10 +43,10 @@ export function OverviewPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-semibold text-white">Panel de control</h2>
+          <h2 className="text-lg font-semibold text-white">{t("Panel de control")}</h2>
           <p className="text-sm text-slate-400">
-            Tiempo sim: {status?.simulation_time?.toFixed(1) ?? '0'} min ·{' '}
-            Pacientes activos: {status?.active_patients ?? 0}
+            {t("Tiempo sim")}: {status?.simulation_time?.toFixed(1) ?? '0'} min ·{' '}
+            {t('Pacientes activos')}: {status?.active_patients ?? 0}
           </p>
         </div>
         <ModeSelector
@@ -60,7 +62,7 @@ export function OverviewPage() {
 
       <div className="grid lg:grid-cols-2 gap-6">
         <div className="bg-slate-800/30 rounded-xl p-4 border border-slate-700/50">
-          <h3 className="text-sm font-medium text-slate-300 mb-4">Evolución temporal</h3>
+          <h3 className="text-sm font-medium text-slate-300 mb-4">{t("Evolución temporal")}</h3>
           <KPIChart data={history} />
         </div>
         <FloorPlan2D

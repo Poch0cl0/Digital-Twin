@@ -76,8 +76,7 @@ class SimulationOrchestrator:
         step = 2.0
         while self._running and self.state.mode == OperationMode.DIGITAL_SHADOW:
             await asyncio.to_thread(sim.step, step)
-            kpis = self.kpi_service.compute(self.state)
-            self._notify("state_update", {"kpis": kpis, "patients": self._patient_summary()})
+            self._notify("state_update", {**self.get_status(), "patients": self._patient_summary()})
             await asyncio.sleep(0.5)
 
     def _patient_summary(self) -> list[dict]:
@@ -109,9 +108,9 @@ class SimulationOrchestrator:
             await asyncio.to_thread(sim.run_until, self.state.clock.current_time + horizon)
         else:
             await asyncio.to_thread(sim.step, delta)
-        kpis = self.kpi_service.compute(self.state)
-        self._notify("state_update", {"kpis": kpis})
-        return self.get_status()
+        status = self.get_status()
+        self._notify("state_update", status)
+        return status
 
     async def set_mode(self, mode: int) -> dict:
         self.state.mode = OperationMode(mode)

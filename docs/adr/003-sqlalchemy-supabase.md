@@ -7,7 +7,7 @@ Aceptado
 Supabase no está configurado aún. Se necesita desarrollo local inmediato y migración futura sin reescribir código.
 
 ## Decisión
-SQLAlchemy 2.0 async + Alembic + patrón repositorio. SQLite local por defecto; Postgres (Supabase) cambiando solo DATABASE_URL.
+SQLAlchemy 2.0 async, Alembic y patrón repositorio. PostgreSQL se usa localmente y en hosting. Se configura con `DATABASE_URL`.
 
 ## Consecuencias
 - Desarrollo local sin credenciales externas

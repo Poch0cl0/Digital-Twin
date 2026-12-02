@@ -23,7 +23,8 @@ MCEDT implementa un Digital Twin híbrido para departamentos de emergencia duran
 
 - FastAPI con lifespan async
 - WebSocket `/ws/state` para KPIs en tiempo real
-- Repositorios SQLAlchemy para SQLite/Supabase
+- Repositorios SQLAlchemy y migraciones Alembic para PostgreSQL
+- Bitácora de actividad por sesión de navegador
 - Orquestador asyncio que coordina simulación y broadcast
 
 ### Frontend (`frontend/`)
